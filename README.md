@@ -161,8 +161,8 @@ The bilingual UI has been tested in a browser for language switching, navigation
 
 ## Credits and license / 致谢与许可证
 
-- **wyanido** created PokéBot NDS. / **wyanido** 创建了原始 PokéBot NDS。
-- **TheCrispo** maintains the D/P/Pt-enhanced melonDS fork and the accompanying Lua-enabled emulator. / **TheCrispo** 维护 D/P/Pt 增强分支及配套 Lua 模拟器。
+- [**wyanido**](https://github.com/wyanido) created PokéBot NDS. / [**wyanido**](https://github.com/wyanido) 创建了原始 PokéBot NDS。
+- [**TheCrispo**](https://github.com/TheCrispo) maintains the D/P/Pt-enhanced melonDS fork and the accompanying Lua-enabled emulator. / [**TheCrispo**](https://github.com/TheCrispo) 维护 D/P/Pt 增强分支及配套 Lua 模拟器。
 - The upstream fork credits ChatGPT for coding assistance. / 上游分支注明使用 ChatGPT 辅助编写代码。
 - The contributors of [BizHawk](https://github.com/TASEmulators/BizHawk) and [DeSmuME](https://github.com/TASEmulators/DeSmuME) provided a basis for the project. / 感谢这些模拟器的贡献者为原项目提供基础。
 - [40 Cakes' Gen III PokéBot](https://github.com/40Cakes/pokebot-gen3) inspired the original project. / 原项目受到 40 Cakes 的第三世代 PokéBot 启发。

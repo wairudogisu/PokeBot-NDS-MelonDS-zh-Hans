@@ -47,4 +47,6 @@ spAttackIV: 28
 
 ## 致谢与许可证
 
-保留 wyanido 原项目的 MIT [LICENSE](LICENSE) 和 [LuaSocket 许可证说明](THIRD_PARTY_LUASOCKET_LICENSE.txt)。感谢 TheCrispo 的 D／P／Pt 适配与 melonDS Lua 支持。
+感谢 [wyanido](https://github.com/wyanido) 创建 PokéBot NDS，也感谢 [TheCrispo](https://github.com/TheCrispo) 提供 D／P／Pt 适配与 melonDS Lua 支持。
+
+本仓库保留原项目的 [MIT 许可证](LICENSE) 和 [LuaSocket 许可证说明](THIRD_PARTY_LUASOCKET_LICENSE.txt)。
