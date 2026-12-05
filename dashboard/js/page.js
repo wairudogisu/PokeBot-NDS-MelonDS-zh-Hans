@@ -21,7 +21,7 @@ class Header extends HTMLElement {
                         <a href="dashboard.html">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa fa-user-circle"></i>
-                                Dashboard
+                                <span data-i18n-en="Dashboard">状态面板</span>
                                 <span id="dashboard-badge" class="badge badge-primary translate-middle text-bg-primary px-5">
                                     0
                                 </span>
@@ -32,25 +32,51 @@ class Header extends HTMLElement {
                         <a href="config.html">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa fa-gear"></i>
-                                Config
+                                <span data-i18n-en="Config">设置</span>
                             </button>
                         </a>
                     </li>
                     <li class="nav-item nav-link px-10">
-                        <a href="https://github.com/wyanido/pokebot-nds/" target="_blank">
-                            <button type="button" class="btn position-relative px-10">
-                                <i class="fa-brands fa-github"></i>
-                                Github
+                        <div class="nav-dropdown">
+                            <button type="button" id="github-toggle" class="btn px-10"
+                                    data-bs-toggle="dropdown" aria-expanded="false" aria-controls="github-links">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                GitHub
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                             </button>
-                        </a>
+                            <div id="github-links" class="dropdown-menu" aria-labelledby="github-toggle">
+                                <a class="dropdown-item" href="https://github.com/wairudogisu/PokeBot-NDS-MelonDS-zh-Hans"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n-en="Chinese fork">简体中文分支</span> · wairudogisu
+                                </a>
+                                <a class="dropdown-item" href="https://github.com/TheCrispo/PokeBot-NDS-MelonDS"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n-en="melonDS fork">melonDS 分支</span> · TheCrispo
+                                </a>
+                                <a class="dropdown-item" href="https://github.com/wyanido/pokebot-nds"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n-en="Original project">原始项目</span> · wyanido
+                                </a>
+                            </div>
+                        </div>
                     </li>
                     <li class="nav-item nav-link px-10">
-                        <a href="https://ko-fi.com/B0B7RMWPP" target="_blank">
-                            <button type="button" class="btn position-relative px-10">
-                                <i class="fa-solid fa-heart"></i>
-                                Donate
+                        <div class="nav-dropdown">
+                            <button type="button" id="ui-language" class="btn px-10"
+                                    data-bs-toggle="dropdown" aria-expanded="false" aria-controls="language-options">
+                                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                                <span data-i18n-en="English">简体中文</span>
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                             </button>
-                        </a>
+                            <div id="language-options" class="dropdown-menu" role="group" aria-label="Language / 界面语言">
+                                <button type="button" class="dropdown-item" lang="zh-Hans" value="zh-Hans">
+                                    简体中文 <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="dropdown-item" lang="en" value="en">
+                                    English <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
                     </li>
                 </ul>
                 <div style="position: absolute; right: 15px; display: flex;">
@@ -63,6 +89,13 @@ class Header extends HTMLElement {
                 </div>
             </nav>
             `;
+        for (const option of this.querySelectorAll('#language-options button')) {
+            option.addEventListener('click', () => {
+                uiLanguage.set(option.value);
+                this.querySelector('#ui-language').focus();
+            });
+        }
+        uiLanguage.apply(this);
     }
 }
 
@@ -81,14 +114,17 @@ function socketServerCommunicate(method, url, callback) {
             const response = http.response;
             callback(null, response);
         } else {
-            callback(method + ' request failed. Status: ' + http.status, null);
+            callback(method + uiLanguage.text(' 请求失败，HTTP 状态码 ', ' request failed. Status: ') + http.status, null);
         }
     };
     http.onerror = function () {
         if (!doneOfflineWarning) {
             halfmoon.initStickyAlert({
-                content: 'NOTE: The dashboard cannot be accessed by opening the .html pages directly in the browser. The node backend must be running.',
-                title: "Couldn't reach API endpoint",
+                content: uiLanguage.text(
+                    '请先启动 Node.js 后端，再通过 http://localhost:3000/dashboard.html 打开面板。',
+                    'Start the Node.js backend and open http://localhost:3000/dashboard.html.'
+                ),
+                title: uiLanguage.text('无法连接面板服务', "Couldn't reach API endpoint"),
                 alertType: 'alert-danger',
                 timeShown: 15000
             })

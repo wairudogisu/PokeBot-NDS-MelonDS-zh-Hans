@@ -5,6 +5,7 @@ const checkboxes = [...configForm.querySelectorAll('input[type="checkbox"]')].ma
 
 let config;
 let loadedPrimoPhrases = false;
+const friendshipDefaults = { friendship_slot: '1', friendship_target: '220' };
 
 function sendConfig() {
     const sendConfigToClients = function() {
@@ -42,14 +43,17 @@ function sendConfig() {
     
     if (!error) {
         halfmoon.initStickyAlert({
-            content: 'You may need to restart pokebot-nds.lua for the bot mode to update immediately. Other changes will take effect now.',
-            title: 'Changes saved!',
+            content: uiLanguage.text(
+                '任务切换可能需要重新加载 pokebot-nds.lua。其他设置会立即生效。',
+                'Restart pokebot-nds.lua to change tasks. Other settings take effect immediately.'
+            ),
+            title: uiLanguage.text('设置已保存', 'Changes saved!'),
             alertType: 'alert-success',
         })
     } else {
         halfmoon.initStickyAlert({
             content: error,
-            title: 'Changes not saved',
+            title: uiLanguage.text('设置未保存', 'Changes not saved'),
             alertType: 'alert-danger',
         })
     }
@@ -71,6 +75,7 @@ function updateOptionVisibility() {
     $('#option_ot_override').hide();
 
     const mode = $('#mode').val();
+    document.getElementById('option_friendship').hidden = mode !== 'friendship';
 
     switch (mode) {
         case 'starters':
@@ -141,7 +146,8 @@ function setEditableGames(clients) {
     const selected = $('#editing').val();
 
     $('#editing').empty()
-    $('#editing').append('<option value="all">All Games</option>')
+    $('#editing').append('<option value="all" data-i18n-en="All Games">全部游戏</option>')
+    uiLanguage.apply(document.getElementById('editing'));
 
     for (var i = 0; i < clients.length; i++) {
         const name = clients[i].version;
@@ -160,7 +166,7 @@ function populateConfigForm() {
 
     for (var i = 0; i < fields.length; i++) {
         const field = fields[i]
-        $('#' + field).val(config[field])
+        $('#' + field).val(config[field] ?? friendshipDefaults[field])
     }
 
     for (var i = 0; i < checkboxes.length; i++) {
