@@ -99,7 +99,7 @@ The main script loads the appropriate files from `lua/methods/` for the detected
 
 **Manual play (log only)** keeps keyboard control while logging encounters. **Bicycle Friendship Training** supports D/P/Pt and HG/SS. Mount the bicycle on the lane shown in Settings before loading the script. The dashboard uses bundled web assets, and the friendship task logs to the Lua console in Chinese.
 
-**手动模式（仅记录）**保留键盘操作。**骑车刷亲密度**支持《钻石／珍珠／白金》和《心金／魂银》，启动前按设置页的坐标到直道上骑车。面板使用随包提供的网页资源，亲密度任务的 Lua 日志为中文。详细步骤见 [简体中文说明](README.zh-Hans.md)。
+手动模式保留键盘操作。**骑车刷亲密度**支持《钻石／珍珠／白金》和《心金／魂银》，启动前按设置页的坐标到直道上骑车。面板使用随包提供的网页资源，亲密度任务的 Lua 日志为中文。详细步骤见 [简体中文说明](README.zh-Hans.md)。
 
 ## Language selection / 语言选择
 
